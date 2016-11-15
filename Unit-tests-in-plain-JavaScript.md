@@ -7,7 +7,7 @@ Writing unit tests in TypeScript can sometimes be troublesome and confusing. Esp
 To write a unit test in plain JavaScript for a TypeScript module you have to install the `jest-babel` package and use the `babel-preset-node6` babel preset (which adds the ES6 modules) and the `babel-plugin-transform-async-to-generator` plugin so you can use the async&await syntax.
 
 ```bash
-npm install babel-jest babel-polyfill babel-preset-node6 babel-plugin-transform-async-to-generator
+npm install babel-jest babel-preset-node6 babel-plugin-transform-async-to-generator
 ```
 
 Don't forget to add a [.babelrc](https://babeljs.io/docs/usage/babelrc) file in your project's root folder. For example, if you are using node6 preset and async-to-generator transform:
@@ -20,6 +20,15 @@ Don't forget to add a [.babelrc](https://babeljs.io/docs/usage/babelrc) file in 
   ]
 }
 
+```
+
+Lastly, you have to define a transformer for JavaScript files - when you specify the `transformer` option in Jest config, babel-jest is no more loaded automatically.
+
+```json
+    "transform": {
+      "^.+\\.ts$": "<rootDir>/preprocessor.js",
+      "^.+\\.js$": "<rootDir>/node_modules/babel-jest"
+    },
 ```
 
 ## Writing tests
